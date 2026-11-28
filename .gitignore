@@ -1,0 +1,22 @@
+# Dependencias y salida de construcción
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Variables de entorno: el sitio no usa ninguna; nunca se versionan
+.env
+.env.*
+
+# Documentos personales: la hoja de vida original y los originales de imágenes nunca se suben
+*.docx
+*.doc
+*.pdf
+originales/
+privado/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*.log
+.vscode/

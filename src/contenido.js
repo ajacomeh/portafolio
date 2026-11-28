@@ -1,0 +1,86 @@
+// Contenido del portafolio: textos literales de la hoja de vida (confirmados por su autor el 28/11/2026).
+// No incluir teléfono, cédula, dirección, ciudad ni fecha de nacimiento.
+
+export const persona = {
+  nombre: 'Aaron Josué Jácome Hernández',
+  titular: 'Estudiante de Ingeniería de Software | Perfil Tecnológico',
+  correo: 'aronjacome2018@gmail.com',
+  github: 'https://github.com/ajacomeh',
+}
+
+export const perfil = [
+  'Estudiante de octavo semestre de Ingeniería de Software en la Universidad Estatal de Milagro (UNEMI), con conocimientos en programación, desarrollo web, bases de datos y herramientas ofimáticas. Cuenta con experiencia laboral en atención al cliente, ventas de accesorios tecnológicos, apoyo administrativo, organización documental y asistencia técnica en mantenimiento, instalación y reparación de equipos de línea blanca. Posee además experiencia en trabajos de elaboración y ensamblaje de maquetas. Se caracteriza por su capacidad de adaptación, responsabilidad, trabajo en equipo y disposición para aprender, con interés en desarrollarse profesionalmente en áreas tecnológicas, administrativas, comerciales y operativas.',
+  'Disponibilidad para oportunidades laborales en áreas tecnológicas, administrativas, comerciales y operativas.',
+]
+
+export const formacion = [
+  { institucion: 'Universidad Estatal de Milagro (UNEMI)', titulo: 'Ingeniería de Software · Octavo semestre', periodo: 'En curso (inicio 2023)' },
+  { institucion: 'Unidad Educativa Fiscal Francisco de Orellana', titulo: 'Bachiller en Informática', periodo: 'Marzo 2022' },
+]
+
+export const experiencia = [
+  {
+    cargo: 'Auxiliar de taller de línea blanca',
+    lugar: 'Taller de Línea Blanca',
+    periodo: 'Octubre 2024 – Actualidad (fines de semana)',
+    tareas: [
+      'Apoyo en actividades de diagnóstico, reparación y mantenimiento de equipos de línea blanca.',
+      'Asistencia en la instalación y revisión de aires acondicionados, refrigeradores, lavadoras, cocinas y otros electrodomésticos.',
+      'Colaboración en actividades técnicas y operativas según los requerimientos del taller.',
+    ],
+  },
+  {
+    cargo: 'Auxiliar de elaboración de maquetas',
+    lugar: 'Maquetas Maby',
+    periodo: 'Contrataciones temporales: 2022, 2023 y 2024',
+    tareas: [
+      'Apoyo en la elaboración y ensamblaje de maquetas arquitectónicas y representaciones a escala.',
+      'Colaboración en acabados, detalles finales y montaje de maquetas de gran formato.',
+      'Manipulación y preparación de materiales como MDF y otros componentes utilizados en la construcción de maquetas.',
+    ],
+  },
+  {
+    cargo: 'Vendedor atención al cliente',
+    lugar: 'Kanae Store – Accesorios Electrónicos',
+    periodo: 'Junio 2023 – Enero 2024',
+    tareas: [
+      'Atención y asesoramiento a clientes en la selección de accesorios electrónicos y tecnológicos.',
+      'Orientación sobre las características, funcionalidades y compatibilidad de los productos disponibles.',
+    ],
+  },
+  {
+    cargo: 'Auxiliar de secretaría (pasantías)',
+    lugar: 'Colegio de Médicos del Guayas',
+    periodo: 'Octubre – Noviembre 2021',
+    tareas: [
+      'Apoyo en actividades administrativas y tareas generales de secretaría.',
+      'Elaboración y gestión de cartas y documentos mediante Microsoft Word.',
+      'Colaboración en el envío de correspondencia y otras actividades del área.',
+    ],
+  },
+]
+
+export const conocimientos = [
+  { area: 'Programación y desarrollo web', texto: 'Conocimientos intermedios en Python, JavaScript, HTML, CSS, React y Django. Desarrollo de aplicaciones web y aplicación de principios de programación orientada a objetos.' },
+  { area: 'Bases de datos', texto: 'Manejo intermedio de SQL y sistemas gestores como PostgreSQL, MySQL, SQL Server y MongoDB. Conocimientos en modelado de datos, consultas, relaciones entre entidades y operaciones CRUD.' },
+  { area: 'Herramientas de desarrollo', texto: 'Manejo de Visual Studio Code, Git, GitHub y Docker para el desarrollo, organización y gestión de proyectos de software. Conocimientos en diseño y prototipado de interfaces mediante Figma.' },
+  { area: 'Ofimática y herramientas digitales', texto: 'Manejo intermedio de Microsoft Word, Excel y PowerPoint, con conocimientos en elaboración de documentos, organización de información, gestión de archivos digitales y herramientas de diseño y edición digital.' },
+]
+
+export const habilidades = [
+  'Atención al cliente y orientación comercial.',
+  'Organización documental y apoyo administrativo.',
+  'Capacidad de aprendizaje y adaptación.',
+  'Trabajo en equipo y colaboración.',
+  'Responsabilidad y organización.',
+  'Manejo de herramientas informáticas y tecnológicas.',
+  'Apoyo en actividades técnicas y operativas.',
+]
+
+export const proyecto = {
+  nombre: 'BecaNexo',
+  contexto: 'Proyecto de titulación, Universidad Estatal de Milagro (UNEMI), Ingeniería de Software.',
+  descripcion: 'Plataforma web que reúne convocatorias de becas para ciudadanos ecuatorianos y las recomienda según el perfil académico declarado.',
+  tecnologias: ['Django REST Framework', 'PostgreSQL', 'React con Vite', 'Rastreo automatizado de convocatorias', 'Recomendaciones con un modelo local de IA', 'Avisos por correo'],
+  repositorio: 'https://github.com/ajacomeh/BecaNexo',
+}
