@@ -1,4 +1,4 @@
-# Portafolio de Aaron Josué Jácome Hernández
+# Portafolio de Aarón Josué Jácome Hernández
 
 Sitio personal estático, de una sola página, hecho con Vite, React y Tailwind CSS. No tiene backend, cookies, analítica ni recursos de terceros en tiempo de ejecución: usa las fuentes del sistema y todas las imágenes van en el propio sitio.
 
