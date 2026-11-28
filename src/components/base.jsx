@@ -12,10 +12,11 @@ export function EnlaceExterno({ href, children, className = '', ...props }) {
  * Sección de la página con fondo alterno, etiqueta superior («01 · Perfil»), marca de acento y título h2.
  * scroll-margin-top: 112 px en móvil (barra de ~101 px) y 88 px desde md (barra de ~57 px).
  */
-export function Seccion({ id, numero, etiqueta, titulo, fondo = 'blanco', children }) {
+export function Seccion({ id, numero, etiqueta, titulo, fondo = 'blanco', compacta = false, children }) {
   const fondos = { blanco: 'bg-white', alterno: 'bg-fondo-alt', acento: 'bg-acento-suave' }
+  const relleno = compacta ? 'py-14 sm:py-16' : 'py-20 sm:py-24'
   return (
-    <section id={id} aria-labelledby={`${id}-titulo`} className={`scroll-mt-28 md:scroll-mt-14 ${fondos[fondo]} py-20 sm:py-24`}>
+    <section id={id} aria-labelledby={`${id}-titulo`} className={`scroll-mt-28 md:scroll-mt-14 ${fondos[fondo]} ${relleno}`}>
       <div className="mx-auto max-w-5xl px-5">
         <div className="revelar">
           <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-acento">

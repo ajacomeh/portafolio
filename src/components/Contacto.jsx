@@ -23,16 +23,16 @@ export default function Contacto() {
       }
     }
   }
-  const secundario = 'inline-flex items-center gap-2 rounded-control border border-acento-borde bg-white px-5 py-3 font-medium text-tinta hover:border-acento hover:text-acento'
+  const secundario = 'inline-flex items-center gap-2 rounded-control min-h-11 border border-acento-borde bg-white px-4 py-2 font-medium text-tinta hover:border-acento hover:text-acento'
   return (
-    <Seccion id="contacto" numero="06" etiqueta="Contacto" titulo="Contacto" fondo="acento">
-      <div className="revelar rounded-tarjeta border border-acento-borde bg-white p-6 shadow-elevada sm:p-10">
+    <Seccion id="contacto" numero="06" etiqueta="Contacto" titulo="Contacto" fondo="acento" compacta>
+      <div className="revelar max-w-2xl rounded-tarjeta border border-acento-borde bg-white p-5 shadow-elevada sm:p-7">
         <p className="text-sm font-semibold uppercase tracking-[0.12em] text-sutil">Correo</p>
-        <p className="mt-2 break-all text-xl font-bold text-tinta sm:text-3xl">
+        <p className="mt-1.5 break-all text-base font-bold text-tinta min-[360px]:text-lg sm:text-2xl">
           <span ref={texto}>{persona.correo}</span>
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a href={`mailto:${persona.correo}`} className="inline-flex items-center gap-2 rounded-control bg-acento px-5 py-3 font-medium text-white shadow-tarjeta hover:bg-acento-oscuro">
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          <a href={`mailto:${persona.correo}`} className="inline-flex min-h-11 items-center gap-2 rounded-control bg-acento px-4 py-2 font-medium text-white shadow-tarjeta hover:bg-acento-oscuro">
             <IconoCorreo className="h-5 w-5" /> Escribir por correo
           </a>
           <button type="button" onClick={copiar} className={secundario}>
@@ -42,9 +42,9 @@ export default function Contacto() {
             <IconoExterno className="h-5 w-5" /> Abrir en Gmail
           </EnlaceExterno>
         </div>
-        <p aria-live="polite" role="status" className="mt-3 min-h-6 text-sm font-medium text-exito">{estado}</p>
-        <p className="mt-6 border-t border-borde pt-6 text-texto">
-          <EnlaceExterno href={persona.github} className="inline-flex items-center gap-2 font-medium text-acento underline underline-offset-4 hover:text-acento-oscuro">
+        <p aria-live="polite" role="status" className="mt-2 min-h-5 text-sm font-medium text-exito">{estado}</p>
+        <p className="mt-2 border-t border-borde pt-3 text-texto">
+          <EnlaceExterno href={persona.github} className="inline-flex min-h-11 items-center gap-2 font-medium text-acento underline underline-offset-4 hover:text-acento-oscuro">
             <IconoGitHub className="h-5 w-5" /> github.com/ajacomeh
           </EnlaceExterno>
         </p>
