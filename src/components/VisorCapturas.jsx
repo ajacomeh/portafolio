@@ -55,7 +55,8 @@ export default function VisorCapturas({ capturas, indice, onCambiar, onCerrar })
           </div>
           <img src={captura.src} alt={captura.alt} width={captura.ancho} height={captura.alto}
             className="mt-4 max-h-[70vh] w-full rounded-control border border-borde object-contain" />
-          <p className="mt-3 text-sm text-sutil">{captura.alt}</p>
+          {/* Leyenda visible; ya la anuncia el alt de la imagen, por eso se oculta a lectores de pantalla. */}
+          <p aria-hidden="true" className="mt-3 text-sm text-sutil">{captura.alt}</p>
           <div className="mt-4 flex justify-between gap-3">
             <button type="button" onClick={anterior} className={boton}><IconoAnterior className="h-4 w-4" /> Anterior</button>
             <button type="button" onClick={siguiente} className={boton}>Siguiente <IconoSiguiente className="h-4 w-4" /></button>
