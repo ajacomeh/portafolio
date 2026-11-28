@@ -1,7 +1,8 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import App, { GMAIL } from './App'
-import { perfil, persona, proyecto, resumen } from './contenido'
+import App from './App'
+import { CAPTURAS } from './capturas'
+import { GMAIL, perfil, perfilResto, persona, proyecto, resumen } from './contenido'
 
 const portada = () => within(document.getElementById('inicio'))
 
@@ -53,10 +54,77 @@ describe('Portafolio', () => {
     }
   })
 
-  it('la sección «Perfil» contiene el párrafo literal del CV y la disponibilidad', () => {
+  it('el perfil del CV aparece completo y sin repetirse entre la portada y «Perfil»', () => {
     render(<App />)
-    const seccion = within(document.getElementById('perfil'))
-    for (const parrafo of perfil) expect(seccion.getByText(parrafo)).toBeInTheDocument()
+    const seccion = document.getElementById('perfil')
+    // La portada lleva la primera frase y «Perfil» el resto literal del mismo párrafo.
+    expect(resumen + ' ' + perfilResto).toBe(perfil[0])
+    expect(within(seccion).getByText(perfilResto)).toBeInTheDocument()
+    expect(seccion.textContent).not.toContain(resumen)
+    // La disponibilidad va solo en la ficha lateral.
+    expect(within(within(seccion).getByLabelText('Datos del perfil')).getByText(perfil[1])).toBeInTheDocument()
+    const veces = (t) => document.body.textContent.split(t).length - 1
+    expect(veces(resumen)).toBe(1)
+    expect(veces(perfilResto)).toBe(1)
+    expect(veces(perfil[1])).toBe(1)
+  })
+
+  it('las capturas abren un visor modal que se cierra con «Cerrar», Escape o clic fuera y devuelve el foco', async () => {
+    render(<App />)
+    const miniatura = screen.getByRole('button', { name: /Becas similares/ })
+    const dialogo = document.querySelector('dialog')
+    expect(dialogo.open).toBe(false)
+
+    // «Cerrar»
+    miniatura.focus()
+    fireEvent.click(miniatura)
+    expect(dialogo.open).toBe(true)
+    const visor = within(screen.getByRole('dialog', { name: 'Captura 2 de 3' }))
+    expect(visor.getByAltText(CAPTURAS[1].alt)).toBeInTheDocument()
+    fireEvent.click(visor.getByRole('button', { name: 'Cerrar' }))
+    expect(dialogo.open).toBe(false)
+    await waitFor(() => expect(document.activeElement).toBe(miniatura))
+
+    // Escape
+    fireEvent.click(miniatura)
+    expect(dialogo.open).toBe(true)
+    fireEvent.keyDown(dialogo, { key: 'Escape' })
+    expect(dialogo.open).toBe(false)
+    await waitFor(() => expect(document.activeElement).toBe(miniatura))
+
+    // Clic fuera de la imagen (sobre el propio <dialog>, que hace de fondo)
+    fireEvent.click(miniatura)
+    fireEvent.click(dialogo)
+    expect(dialogo.open).toBe(false)
+  })
+
+  it('el visor pasa entre capturas con «Anterior»/«Siguiente» y con las flechas, dando la vuelta', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /notificaciones de BecaNexo/ }))
+    const dialogo = document.querySelector('dialog')
+    const titulo = () => screen.getByRole('dialog').querySelector('h2').textContent
+    expect(titulo()).toBe('Captura 1 de 3')
+    fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
+    expect(titulo()).toBe('Captura 2 de 3')
+    expect(within(dialogo).getByAltText(CAPTURAS[1].alt)).toBeInTheDocument()
+    fireEvent.keyDown(dialogo, { key: 'ArrowRight' })
+    expect(titulo()).toBe('Captura 3 de 3')
+    fireEvent.keyDown(dialogo, { key: 'ArrowRight' })
+    expect(titulo()).toBe('Captura 1 de 3')
+    fireEvent.click(screen.getByRole('button', { name: 'Anterior' }))
+    expect(titulo()).toBe('Captura 3 de 3')
+    fireEvent.keyDown(dialogo, { key: 'ArrowLeft' })
+    expect(titulo()).toBe('Captura 2 de 3')
+  })
+
+  it('Experiencia marca como «Actual» solo el trabajo vigente y Formación marca UNEMI «En curso»', () => {
+    render(<App />)
+    const exp = document.getElementById('experiencia')
+    expect(within(exp).getAllByText('Actual')).toHaveLength(1)
+    expect(within(exp).getByText('Actual').closest('li')).toHaveTextContent('Auxiliar de taller de línea blanca')
+    const form = document.getElementById('formacion')
+    expect(within(form).getAllByText('En curso')).toHaveLength(1)
+    expect(within(form).getByText('En curso').closest('li')).toHaveTextContent('Universidad Estatal de Milagro (UNEMI)')
   })
 
   it('Contacto: muestra el correo, «Escribir por correo» es mailto y Gmail lleva el destinatario correcto', () => {
