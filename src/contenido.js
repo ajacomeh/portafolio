@@ -2,15 +2,34 @@
 // No incluir teléfono, cédula, dirección, ciudad ni fecha de nacimiento.
 
 export const persona = {
-  nombre: 'Aaron Josué Jácome Hernández',
+  nombre: 'Aarón Josué Jácome Hernández',
+  nombreCorto: 'Aarón Jácome',
   titular: 'Estudiante de Ingeniería de Software | Perfil Tecnológico',
   correo: 'aronjacome2018@gmail.com',
   github: 'https://github.com/ajacomeh',
 }
 
+// Redacción de Gmail en la web, con el destinatario ya puesto.
+export const GMAIL = `https://mail.google.com/mail/?view=cm&fs=1&to=${persona.correo}`
+
+// Portada: primera frase literal del perfil del CV, insignia y datos rápidos (todo consta en el CV).
+export const resumen = 'Estudiante de octavo semestre de Ingeniería de Software en la Universidad Estatal de Milagro (UNEMI), con conocimientos en programación, desarrollo web, bases de datos y herramientas ofimáticas.'
+export const insignia = 'Disponible para oportunidades laborales'
+export const datosRapidos = ['UNEMI · Octavo semestre', 'Python · JavaScript · React · Django', 'Proyecto de titulación: BecaNexo']
+
 export const perfil = [
   'Estudiante de octavo semestre de Ingeniería de Software en la Universidad Estatal de Milagro (UNEMI), con conocimientos en programación, desarrollo web, bases de datos y herramientas ofimáticas. Cuenta con experiencia laboral en atención al cliente, ventas de accesorios tecnológicos, apoyo administrativo, organización documental y asistencia técnica en mantenimiento, instalación y reparación de equipos de línea blanca. Posee además experiencia en trabajos de elaboración y ensamblaje de maquetas. Se caracteriza por su capacidad de adaptación, responsabilidad, trabajo en equipo y disposición para aprender, con interés en desarrollarse profesionalmente en áreas tecnológicas, administrativas, comerciales y operativas.',
   'Disponibilidad para oportunidades laborales en áreas tecnológicas, administrativas, comerciales y operativas.',
+]
+
+// Sin repeticiones: la portada muestra la primera frase (resumen) y «Perfil» el resto literal del mismo párrafo;
+// la disponibilidad va en la ficha lateral de «Perfil».
+export const perfilResto = perfil[0].slice(resumen.length).trim()
+export const fichaPerfil = [
+  { dato: 'Universidad', valor: 'Universidad Estatal de Milagro (UNEMI)' },
+  { dato: 'Carrera', valor: 'Ingeniería de Software · Octavo semestre' },
+  { dato: 'Enfoque', valor: 'Programación, desarrollo web y bases de datos' },
+  { dato: 'Disponibilidad', valor: perfil[1] },
 ]
 
 export const formacion = [
@@ -65,16 +84,6 @@ export const conocimientos = [
   { area: 'Bases de datos', texto: 'Manejo intermedio de SQL y sistemas gestores como PostgreSQL, MySQL, SQL Server y MongoDB. Conocimientos en modelado de datos, consultas, relaciones entre entidades y operaciones CRUD.' },
   { area: 'Herramientas de desarrollo', texto: 'Manejo de Visual Studio Code, Git, GitHub y Docker para el desarrollo, organización y gestión de proyectos de software. Conocimientos en diseño y prototipado de interfaces mediante Figma.' },
   { area: 'Ofimática y herramientas digitales', texto: 'Manejo intermedio de Microsoft Word, Excel y PowerPoint, con conocimientos en elaboración de documentos, organización de información, gestión de archivos digitales y herramientas de diseño y edición digital.' },
-]
-
-export const habilidades = [
-  'Atención al cliente y orientación comercial.',
-  'Organización documental y apoyo administrativo.',
-  'Capacidad de aprendizaje y adaptación.',
-  'Trabajo en equipo y colaboración.',
-  'Responsabilidad y organización.',
-  'Manejo de herramientas informáticas y tecnológicas.',
-  'Apoyo en actividades técnicas y operativas.',
 ]
 
 export const proyecto = {

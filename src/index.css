@@ -1,8 +1,30 @@
 @import "tailwindcss";
 
-/* Fuentes del sistema: nada se carga desde terceros. Tema claro únicamente. */
+/*
+ * Tokens de diseño (tema claro únicamente). Tailwind los convierte en utilidades:
+ * bg-acento, text-tinta, border-borde, rounded-tarjeta, shadow-tarjeta, etc.
+ * Fuentes del sistema: nada se carga desde terceros.
+ */
 @theme {
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+  --color-acento: #1e40af;        /* azul principal (contraste 8,7:1 sobre blanco) */
+  --color-acento-oscuro: #1e3a8a;
+  --color-acento-suave: #eff6ff;
+  --color-acento-borde: #bfdbfe;
+  --color-tinta: #0f172a;         /* títulos */
+  --color-texto: #334155;         /* texto corrido (10,4:1 sobre blanco) */
+  --color-sutil: #475569;         /* texto secundario (7,5:1 sobre blanco; 7,2:1 sobre fondo-alt) */
+  --color-borde: #e2e8f0;
+  --color-fondo-alt: #f8fafc;
+  --color-exito: #047857;         /* verde accesible (5,5:1 sobre blanco) */
+  --color-exito-suave: #ecfdf5;
+
+  --radius-control: 0.5rem;
+  --radius-tarjeta: 1rem;
+
+  --shadow-tarjeta: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.06);
+  --shadow-elevada: 0 2px 4px rgb(15 23 42 / 0.05), 0 16px 40px rgb(15 23 42 / 0.12);
 }
 
 :root {
@@ -20,9 +42,58 @@ html {
 }
 
 body {
-  @apply bg-white font-sans text-slate-800 antialiased;
+  @apply bg-white font-sans text-texto antialiased;
 }
 
-a:focus-visible {
-  @apply rounded outline-2 outline-offset-2 outline-blue-700;
+a:focus-visible,
+button:focus-visible {
+  @apply rounded-control outline-2 outline-offset-2 outline-acento;
+}
+
+/* Portada: fondo discreto solo con CSS (degradados suaves, sin imágenes). */
+.portada {
+  background:
+    radial-gradient(40rem 22rem at 85% 15%, rgb(219 234 254 / 0.75), transparent 70%),
+    radial-gradient(30rem 18rem at 5% 90%, rgb(209 250 229 / 0.45), transparent 70%),
+    linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+/* Ventana de capturas ampliadas. */
+dialog.visor::backdrop {
+  background: rgb(15 23 42 / 0.72);
+}
+
+/* Movimiento: solo si el usuario no lo ha reducido. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada de la portada al cargar. */
+  .entrada {
+    animation: entrada 600ms ease-out both;
+  }
+  .entrada-retardada {
+    animation-delay: 120ms;
+  }
+  @keyframes entrada {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /*
+   * Aparición al hacer scroll. Solo se oculta cuando el JS ha marcado <html> con .js-revelar
+   * (es decir, IntersectionObserver disponible y movimiento permitido): si el JS falla, todo queda visible.
+   */
+  .js-revelar .revelar {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 500ms ease-out, transform 500ms ease-out;
+  }
+  .js-revelar .revelar.visible {
+    opacity: 1;
+    transform: none;
+  }
 }
