@@ -15,7 +15,7 @@ export function EnlaceExterno({ href, children, className = '', ...props }) {
 export function Seccion({ id, numero, etiqueta, titulo, fondo = 'blanco', children }) {
   const fondos = { blanco: 'bg-white', alterno: 'bg-fondo-alt', acento: 'bg-acento-suave' }
   return (
-    <section id={id} aria-labelledby={`${id}-titulo`} className={`scroll-mt-28 md:scroll-mt-22 ${fondos[fondo]} py-20 sm:py-24`}>
+    <section id={id} aria-labelledby={`${id}-titulo`} className={`scroll-mt-28 md:scroll-mt-14 ${fondos[fondo]} py-20 sm:py-24`}>
       <div className="mx-auto max-w-5xl px-5">
         <div className="revelar">
           <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.14em] text-acento">

@@ -52,7 +52,8 @@ export function useRevelar() {
     const raiz = document.documentElement
     const observador = new window.IntersectionObserver((entradas) => {
       for (const e of entradas) {
-        if (e.isIntersecting) {
+        // También se muestra lo que ya quedó por encima de la pantalla (p. ej., tras saltar desde el menú).
+        if (e.isIntersecting || e.boundingClientRect.bottom < 0) {
           e.target.classList.add('visible')
           observador.unobserve(e.target)
         }

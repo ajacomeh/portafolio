@@ -28,7 +28,7 @@ export default function Contacto() {
     <Seccion id="contacto" numero="06" etiqueta="Contacto" titulo="Contacto" fondo="acento">
       <div className="revelar rounded-tarjeta border border-acento-borde bg-white p-6 shadow-elevada sm:p-10">
         <p className="text-sm font-semibold uppercase tracking-[0.12em] text-sutil">Correo</p>
-        <p className="mt-2 break-all text-2xl font-bold text-tinta sm:text-3xl">
+        <p className="mt-2 break-all text-xl font-bold text-tinta sm:text-3xl">
           <span ref={texto}>{persona.correo}</span>
         </p>
         <div className="mt-8 flex flex-wrap gap-3">

@@ -6,7 +6,7 @@ import retratoJpg from '../assets/retrato-480.jpg'
 
 export default function Portada() {
   return (
-    <section id="inicio" aria-labelledby="inicio-titulo" className="portada relative scroll-mt-28 overflow-hidden md:scroll-mt-22">
+    <section id="inicio" aria-labelledby="inicio-titulo" className="portada relative scroll-mt-28 overflow-hidden md:scroll-mt-14">
       <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 py-16 sm:py-24 md:grid-cols-[1fr_auto] md:gap-16">
         <div className="entrada order-2 md:order-1">
           <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white/80 px-3 py-1 text-sm font-medium text-exito">
