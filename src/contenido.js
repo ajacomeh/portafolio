@@ -19,6 +19,16 @@ export const perfil = [
   'Disponibilidad para oportunidades laborales en áreas tecnológicas, administrativas, comerciales y operativas.',
 ]
 
+// Sin repeticiones: la portada muestra la primera frase (resumen) y «Perfil» el resto literal del mismo párrafo;
+// la disponibilidad va en la ficha lateral de «Perfil».
+export const perfilResto = perfil[0].slice(resumen.length).trim()
+export const fichaPerfil = [
+  { dato: 'Universidad', valor: 'Universidad Estatal de Milagro (UNEMI)' },
+  { dato: 'Carrera', valor: 'Ingeniería de Software · Octavo semestre' },
+  { dato: 'Enfoque', valor: 'Programación, desarrollo web y bases de datos' },
+  { dato: 'Disponibilidad', valor: perfil[1] },
+]
+
 export const formacion = [
   { institucion: 'Universidad Estatal de Milagro (UNEMI)', titulo: 'Ingeniería de Software · Octavo semestre', periodo: 'En curso (inicio 2023)' },
   { institucion: 'Unidad Educativa Fiscal Francisco de Orellana', titulo: 'Bachiller en Informática', periodo: 'Marzo 2022' },
