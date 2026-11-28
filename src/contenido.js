@@ -2,11 +2,17 @@
 // No incluir teléfono, cédula, dirección, ciudad ni fecha de nacimiento.
 
 export const persona = {
-  nombre: 'Aaron Josué Jácome Hernández',
+  nombre: 'Aarón Josué Jácome Hernández',
+  nombreCorto: 'Aarón Jácome',
   titular: 'Estudiante de Ingeniería de Software | Perfil Tecnológico',
   correo: 'aronjacome2018@gmail.com',
   github: 'https://github.com/ajacomeh',
 }
+
+// Portada: primera frase literal del perfil del CV, insignia y datos rápidos (todo consta en el CV).
+export const resumen = 'Estudiante de octavo semestre de Ingeniería de Software en la Universidad Estatal de Milagro (UNEMI), con conocimientos en programación, desarrollo web, bases de datos y herramientas ofimáticas.'
+export const insignia = 'Disponible para oportunidades laborales'
+export const datosRapidos = ['UNEMI · Octavo semestre', 'Python · JavaScript · React · Django', 'Proyecto de titulación: BecaNexo']
 
 export const perfil = [
   'Estudiante de octavo semestre de Ingeniería de Software en la Universidad Estatal de Milagro (UNEMI), con conocimientos en programación, desarrollo web, bases de datos y herramientas ofimáticas. Cuenta con experiencia laboral en atención al cliente, ventas de accesorios tecnológicos, apoyo administrativo, organización documental y asistencia técnica en mantenimiento, instalación y reparación de equipos de línea blanca. Posee además experiencia en trabajos de elaboración y ensamblaje de maquetas. Se caracteriza por su capacidad de adaptación, responsabilidad, trabajo en equipo y disposición para aprender, con interés en desarrollarse profesionalmente en áreas tecnológicas, administrativas, comerciales y operativas.',
