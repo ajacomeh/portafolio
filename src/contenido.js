@@ -86,16 +86,6 @@ export const conocimientos = [
   { area: 'Ofimática y herramientas digitales', texto: 'Manejo intermedio de Microsoft Word, Excel y PowerPoint, con conocimientos en elaboración de documentos, organización de información, gestión de archivos digitales y herramientas de diseño y edición digital.' },
 ]
 
-export const habilidades = [
-  'Atención al cliente y orientación comercial.',
-  'Organización documental y apoyo administrativo.',
-  'Capacidad de aprendizaje y adaptación.',
-  'Trabajo en equipo y colaboración.',
-  'Responsabilidad y organización.',
-  'Manejo de herramientas informáticas y tecnológicas.',
-  'Apoyo en actividades técnicas y operativas.',
-]
-
 export const proyecto = {
   nombre: 'BecaNexo',
   contexto: 'Proyecto de titulación, Universidad Estatal de Milagro (UNEMI), Ingeniería de Software.',

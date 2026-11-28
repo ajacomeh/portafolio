@@ -1,4 +1,4 @@
-import { conocimientos, habilidades } from '../contenido'
+import { conocimientos } from '../contenido'
 import { Seccion } from './base'
 import { IconoBaseDatos, IconoCodigo, IconoDocumento, IconoHerramientas } from './iconos'
 
@@ -24,13 +24,6 @@ export default function Habilidades() {
           )
         })}
       </dl>
-      <h3 className="revelar mt-14 text-xl font-bold text-tinta">Habilidades profesionales</h3>
-      <ul className="revelar mt-6 flex flex-wrap gap-2.5" aria-label="Habilidades profesionales">
-        {/* Chips: el punto final de cada frase del CV no se muestra; el texto es el mismo. */}
-        {habilidades.map((h) => (
-          <li key={h} className="rounded-full border border-borde bg-fondo-alt px-4 py-2 text-sm font-medium text-tinta">{h.replace(/\.$/, '')}</li>
-        ))}
-      </ul>
     </Seccion>
   )
 }

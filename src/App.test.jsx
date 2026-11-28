@@ -180,6 +180,14 @@ describe('Portafolio', () => {
     }
   })
 
+  it('Habilidades muestra solo las 4 tarjetas de conocimientos técnicos, sin «Habilidades profesionales»', () => {
+    render(<App />)
+    const seccion = document.getElementById('habilidades')
+    expect(within(seccion).getAllByRole('term')).toHaveLength(4)
+    expect(document.body.textContent).not.toContain('Habilidades profesionales')
+    expect(document.body.textContent).not.toContain('Atención al cliente y orientación comercial')
+  })
+
   it('no publica teléfono, cédula ni dirección', () => {
     render(<App />)
     const texto = document.body.textContent
