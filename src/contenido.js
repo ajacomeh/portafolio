@@ -9,6 +9,9 @@ export const persona = {
   github: 'https://github.com/ajacomeh',
 }
 
+// Redacción de Gmail en la web, con el destinatario ya puesto.
+export const GMAIL = `https://mail.google.com/mail/?view=cm&fs=1&to=${persona.correo}`
+
 // Portada: primera frase literal del perfil del CV, insignia y datos rápidos (todo consta en el CV).
 export const resumen = 'Estudiante de octavo semestre de Ingeniería de Software en la Universidad Estatal de Milagro (UNEMI), con conocimientos en programación, desarrollo web, bases de datos y herramientas ofimáticas.'
 export const insignia = 'Disponible para oportunidades laborales'
