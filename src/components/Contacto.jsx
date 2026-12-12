@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
-import { GMAIL, persona } from '../contenido'
+import { GMAIL, persona, whatsapp } from '../contenido'
 import { EnlaceExterno, Seccion } from './base'
-import { IconoCopiar, IconoCorreo, IconoExterno, IconoGitHub } from './iconos'
+import { IconoCopiar, IconoCorreo, IconoExterno, IconoGitHub, IconoWhatsApp } from './iconos'
 
 export default function Contacto() {
   const [estado, setEstado] = useState('')
@@ -23,7 +23,8 @@ export default function Contacto() {
       }
     }
   }
-  const secundario = 'boton-secundario inline-flex min-h-12 items-center gap-2 rounded-control px-5 font-medium'
+  const secundario = 'boton-secundario inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-control px-5 font-medium sm:w-auto'
+  const principal = 'boton-principal inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-control px-5 font-semibold sm:w-auto'
   return (
     <Seccion id="contacto" numero="06" etiqueta="Contacto" titulo="Contacto" compacta>
       <div className="revelar vidrio relative max-w-3xl overflow-hidden rounded-tarjeta p-6 sm:p-10">
@@ -32,13 +33,19 @@ export default function Contacto() {
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,var(--c-brillo),transparent)]" />
         <div className="relative">
           <p className="font-mono text-xs uppercase tracking-[0.16em] text-acento">Correo</p>
-          <p className="mt-2 break-all font-display text-xl font-bold tracking-tight text-tinta min-[360px]:text-2xl sm:text-4xl">
+          <p className="mt-2 break-all font-display text-lg font-bold tracking-tight text-tinta min-[360px]:text-xl sm:text-4xl">
             <span ref={texto}>{persona.correo}</span>
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href={`mailto:${persona.correo}`} className="boton-principal inline-flex min-h-12 items-center gap-2 rounded-control px-5 font-semibold">
+          {/* Acciones principales (correo y WhatsApp) y, debajo, las secundarias. */}
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={`mailto:${persona.correo}`} className={principal}>
               <IconoCorreo className="h-5 w-5" /> Escribir por correo
             </a>
+            <EnlaceExterno href={whatsapp.enlace} aria-label="Escribir por WhatsApp" className={principal}>
+              <IconoWhatsApp className="h-5 w-5" /> WhatsApp
+            </EnlaceExterno>
+          </div>
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <button type="button" onClick={copiar} className={secundario}>
               <IconoCopiar className="h-5 w-5" /> Copiar correo
             </button>

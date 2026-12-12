@@ -106,3 +106,12 @@ export function IconoMaletin({ className }) {
     </svg>
   )
 }
+
+export function IconoWhatsApp({ className }) {
+  return (
+    <svg {...trazo} className={className}>
+      <path d="M3.5 20.5 4.9 16.4A8.5 8.5 0 1 1 7.8 19.3Z" />
+      <path d="M9.2 8.4c-.4 2.6 3.4 6.5 6.1 6.2l.9-1.3-1.9-1-.9.8c-.9-.4-2.1-1.6-2.5-2.5l.8-.9-1-1.9Z" />
+    </svg>
+  )
+}
