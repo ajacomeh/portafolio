@@ -4,7 +4,7 @@ Sitio personal estático, de una sola página, hecho con Vite, React y Tailwind 
 
 ## Diseño
 
-- **Tema oscuro por defecto** y tema claro opcional (botón del menú). La elección se guarda en `localStorage` con la clave `tema`; `public/tema.js` la aplica antes de pintar la página (es un archivo aparte porque la CSP no admite scripts en línea).
+- **Tema oscuro por defecto** y tema claro opcional (botón del menú). Solo se guarda al pulsar el botón, en `localStorage` con la clave `tema` y valor `claro` u `oscuro`; cualquier otro valor se ignora y se usa el oscuro, sin mirar la preferencia del sistema. `public/tema.js` aplica `<html data-tema="claro">` antes de pintar la página (es un archivo aparte porque la CSP no admite scripts en línea).
 - **Colores y tipografía:** variables en `src/index.css` (`--c-*` por tema, expuestas a Tailwind como `bg-fondo`, `text-tinta`, `text-acento`, etc.). Acentos en degradado cian → violeta.
 - **Fuentes:** Inter (texto), Space Grotesk (títulos) y JetBrains Mono (detalles técnicos), en WOFF2 dentro de `src/assets/fuentes/` con su licencia SIL OFL 1.1.
 - **Movimiento:** CSS e `IntersectionObserver`, sin librerías; todo se desactiva con `prefers-reduced-motion`.
@@ -24,6 +24,12 @@ npm run lint      # ESLint
 npm run build     # construcción de producción en dist/
 npm run preview   # sirve dist/ en local
 ```
+
+> **Si cambias de rama o fusionas con `npm run dev` abierto, reinícialo** (Ctrl+C y `npm run dev`). Un `git checkout`
+> seguido de un `git merge` en el mismo segundo puede dejar al servidor de desarrollo con una versión intermedia de
+> `src/index.css` en caché: la página se ve sin el diseño (fondo blanco, títulos pequeños) y el botón de tema parece
+> no hacer nada. `npm run build` y `npm run preview` no se ven afectados. `npm test` incluye una prueba del build
+> (`src/build.test.js`) que comprueba que el CSS compilado trae la paleta, las fuentes y las piezas del diseño.
 
 ## Publicación en Vercel
 

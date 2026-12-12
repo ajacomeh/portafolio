@@ -73,22 +73,42 @@ export function useRevelar() {
   }, [])
 }
 
-/** Tema actual ('oscuro' por defecto o 'claro') y función para alternarlo; la elección se guarda en localStorage. */
+/**
+ * Tema guardado por el visitante. Solo «claro» y «oscuro» son válidos; cualquier otro valor (o ninguno)
+ * se ignora y se usa el oscuro. La preferencia del sistema (prefers-color-scheme) no se tiene en cuenta.
+ * Misma regla que public/tema.js, que lo aplica antes de pintar la página.
+ */
+export function leerTemaGuardado() {
+  try {
+    return window.localStorage.getItem('tema') === 'claro' ? 'claro' : 'oscuro'
+  } catch {
+    return 'oscuro'
+  }
+}
+
+/**
+ * Tema actual y función para alternarlo. El estado inicial sale de <html data-tema> (lo pone public/tema.js)
+ * o, si ese script no se ejecutó, de localStorage. Solo se escribe en localStorage cuando el visitante pulsa
+ * el botón: así una carga sin public/tema.js nunca borra una elección guardada.
+ */
 export function useTema() {
   const [tema, setTema] = useState(() =>
-    typeof document !== 'undefined' && document.documentElement.dataset.tema === 'claro' ? 'claro' : 'oscuro')
+    document.documentElement.dataset.tema === 'claro' ? 'claro' : leerTemaGuardado())
   useEffect(() => {
     const raiz = document.documentElement
     if (tema === 'claro') raiz.dataset.tema = 'claro'
     else delete raiz.dataset.tema
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'claro' ? '#f6f7fb' : '#0b0f1a')
+  }, [tema])
+  const alternar = () => {
+    const nuevo = tema === 'claro' ? 'oscuro' : 'claro'
+    setTema(nuevo)
     try {
-      window.localStorage.setItem('tema', tema)
+      window.localStorage.setItem('tema', nuevo)
     } catch {
       // Sin localStorage: el tema solo dura esta visita.
     }
-  }, [tema])
-  const alternar = () => setTema((t) => (t === 'claro' ? 'oscuro' : 'claro'))
+  }
   return [tema, alternar]
 }
 
