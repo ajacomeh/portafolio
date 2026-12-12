@@ -16,6 +16,9 @@ export const whatsapp = {
   enlace: 'https://wa.me/593982049043',
 }
 
+// Invitación de la sección Contacto.
+export const invitacionContacto = '¿Tienes una oportunidad o quieres conversar sobre un proyecto? Escríbeme y te respondo lo antes posible.'
+
 // Redacción de Gmail en la web, con el destinatario ya puesto.
 export const GMAIL = `https://mail.google.com/mail/?view=cm&fs=1&to=${persona.correo}`
 

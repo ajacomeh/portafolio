@@ -132,10 +132,13 @@ body {
   color: var(--c-tinta);
 }
 
-:where(a, button, [tabindex]):focus-visible {
-  outline: 2px solid var(--c-acento);
-  outline-offset: 3px;
-  border-radius: var(--radius-control);
+/* Foco visible por defecto. En la capa base para que una utilidad (p. ej. la tarjeta de contacto) pueda sustituirlo. */
+@layer base {
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--c-acento);
+    outline-offset: 3px;
+    border-radius: var(--radius-control);
+  }
 }
 
 /* ——— Piezas reutilizables ——— */

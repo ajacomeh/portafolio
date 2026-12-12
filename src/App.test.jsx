@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { CAPTURAS } from './capturas'
-import { GMAIL, perfil, perfilResto, persona, proyecto, resumen, whatsapp } from './contenido'
+import { GMAIL, invitacionContacto, perfil, perfilResto, persona, proyecto, resumen, whatsapp } from './contenido'
 
 const portada = () => within(document.getElementById('inicio'))
 
@@ -127,16 +127,48 @@ describe('Portafolio', () => {
     expect(within(form).getByText('En curso').closest('li')).toHaveTextContent('Universidad Estatal de Milagro (UNEMI)')
   })
 
-  it('Contacto: muestra el correo, «Escribir por correo» es mailto y Gmail lleva el destinatario correcto', () => {
+  it('Contacto: tres tarjetas (correo, WhatsApp, GitHub) con la invitación y nombres accesibles claros', () => {
     render(<App />)
-    const c = within(document.getElementById('contacto'))
+    const seccion = document.getElementById('contacto')
+    const c = within(seccion)
+    expect(c.getByText(invitacionContacto)).toBeInTheDocument()
+    const tarjetas = within(c.getByRole('list', { name: 'Formas de contacto' })).getAllByRole('listitem')
+    expect(tarjetas.map((t) => t.querySelector('p').textContent)).toEqual(['Correo', 'WhatsApp', 'GitHub'])
     expect(c.getByText(persona.correo)).toBeInTheDocument()
-    expect(c.getByRole('link', { name: 'Escribir por correo' })).toHaveAttribute('href', `mailto:${persona.correo}`)
+    expect(c.getByText('Escríbeme por WhatsApp')).toBeInTheDocument()
+    expect(c.getByText('github.com/ajacomeh')).toBeInTheDocument()
+
+    const correo = c.getByRole('link', { name: `Escribir un correo a ${persona.correo}` })
+    expect(correo).toHaveAttribute('href', `mailto:${persona.correo}`)
+    expect(correo).not.toHaveAttribute('target')
+
+    const github = c.getByRole('link', { name: 'Ver perfil de GitHub' })
+    expect(github).toHaveAttribute('href', persona.github)
+    expect(github).toHaveAttribute('target', '_blank')
+    expect(github).toHaveAttribute('rel', 'noopener noreferrer')
+
     const gmail = c.getByRole('link', { name: /Abrir en Gmail/ })
     expect(gmail).toHaveAttribute('href', GMAIL)
     expect(new URL(gmail.getAttribute('href')).searchParams.get('to')).toBe(persona.correo)
     expect(gmail).toHaveAttribute('target', '_blank')
     expect(gmail).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
+  it('Contacto: el orden de tabulación es correo, copiar, Gmail, WhatsApp y GitHub', () => {
+    render(<App />)
+    const enfocables = [...document.getElementById('contacto').querySelectorAll('a[href], button')]
+    expect(enfocables.map((e) => e.getAttribute('aria-label') || e.textContent.trim())).toEqual([
+      `Escribir un correo a ${persona.correo}`, 'Copiar correo', 'Abrir en Gmail (se abre en una pestaña nueva)',
+      'Escribir por WhatsApp', 'Ver perfil de GitHub',
+    ])
+  })
+
+  it('Contacto: no hay elementos interactivos anidados (el enlace de la tarjeta y las acciones son hermanos)', () => {
+    render(<App />)
+    for (const el of document.querySelectorAll('a, button')) {
+      expect(el.querySelector('a, button, input, select, textarea, [tabindex]'), el.outerHTML.slice(0, 80)).toBeNull()
+      expect(el.parentElement.closest('a, button'), el.outerHTML.slice(0, 80)).toBeNull()
+    }
   })
 
   it('Contacto: «WhatsApp» abre wa.me con el número de Ecuador, en pestaña nueva y sin mostrar el número', () => {
@@ -146,12 +178,16 @@ describe('Portafolio', () => {
     expect(enlace.getAttribute('href')).toBe(whatsapp.enlace)
     expect(enlace).toHaveAttribute('target', '_blank')
     expect(enlace).toHaveAttribute('rel', 'noopener noreferrer')
-    expect(enlace).toHaveTextContent('WhatsApp')
-    // El número no aparece escrito en la página ni en el nombre accesible.
-    for (const forma of [whatsapp.numero, '098 204 9043', '593982049043']) {
+    // El número solo vive en el href: ni en el texto visible, ni en nombres accesibles, títulos o textos alternativos.
+    const accesibles = [...document.querySelectorAll('[aria-label], [title], [alt], [aria-describedby]')]
+      .map((e) => [e.getAttribute('aria-label'), e.getAttribute('title'), e.getAttribute('alt')].join(' ')).join(' ')
+    for (const forma of [whatsapp.numero, '098 204 9043', '098-204-9043', '593982049043', '982049043']) {
       expect(document.body.textContent).not.toContain(forma)
-      expect(enlace.getAttribute('aria-label')).not.toContain(forma)
+      expect(accesibles).not.toContain(forma)
     }
+    const conNumero = [...document.querySelectorAll('*')].filter((e) =>
+      [...e.attributes].some((a) => a.value.includes('982049043')))
+    expect(conNumero).toEqual([enlace])
   })
 
   it('«Copiar correo» copia el correo y anuncia «Correo copiado» en una región aria-live', async () => {
