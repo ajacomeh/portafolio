@@ -34,6 +34,19 @@ describe('Portafolio', () => {
     expect(document.getElementById('inicio').querySelector('a[href^="mailto:"]')).toBeNull()
   })
 
+  it('el subtítulo de la portada muestra solo el titular de contenido.js, sin «>» ni cursor', () => {
+    render(<App />)
+    const texto = portada().getByText(persona.titular)
+    const parrafo = texto.closest('p')
+    expect(parrafo.textContent).toBe(persona.titular)
+    expect(parrafo.textContent).not.toMatch(/^\s*>|[▍▌█_|]\s*$/)
+    // Un único hijo (el texto con degradado): ningún adorno decorativo ni elemento animado.
+    expect(parrafo.children).toHaveLength(1)
+    expect(parrafo.querySelector('[aria-hidden="true"], [class*="animate"]')).toBeNull()
+    expect(texto).toHaveClass('texto-degradado')
+    expect(parrafo).toHaveClass('font-mono')
+  })
+
   it('el botón «Contacto» lleva a #contacto (que existe) y «Ver proyecto» a #proyecto', () => {
     render(<App />)
     expect(portada().getByRole('link', { name: 'Contacto' })).toHaveAttribute('href', '#contacto')

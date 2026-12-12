@@ -26,10 +26,12 @@ export default function Portada() {
           <h1 id="inicio-titulo" className="mt-6 font-display text-portada font-bold tracking-tight text-tinta">
             {persona.nombre}
           </h1>
-          <p className="mt-5 font-mono text-[0.95rem] text-sutil sm:text-base">
-            <span aria-hidden="true" className="mr-2 text-acento">&gt;</span>
+          {/*
+            El degradado va en un span en línea para que abarque solo el ancho del texto, no toda la columna.
+            text-balance reparte las líneas en pantallas estrechas para que «|» no quede solo al inicio de una.
+          */}
+          <p className="mt-5 text-balance font-mono text-[0.95rem] sm:text-base">
             <span className="texto-degradado font-semibold">{persona.titular}</span>
-            <span aria-hidden="true" className="ml-1 inline-block h-[1.1em] w-[0.55ch] translate-y-[0.2em] bg-acento/80 motion-safe:animate-pulse" />
           </p>
           <p className="mt-7 max-w-2xl text-destacado text-texto">{resumen}</p>
           <ul className="mt-8 flex flex-wrap gap-2" aria-label="Datos rápidos">
