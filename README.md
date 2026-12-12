@@ -40,6 +40,7 @@ npm run preview   # sirve dist/ en local
 ## Contenido
 
 - **Textos:** están en `src/contenido.js` y salen literalmente de la hoja de vida del autor.
-- **Datos excluidos:** el sitio no publica teléfono, cédula, dirección ni fecha de nacimiento.
+- **Datos excluidos:** el sitio no publica cédula, dirección ni fecha de nacimiento. El teléfono no aparece escrito: solo hay un botón «WhatsApp» que enlaza a `wa.me` (el número va dentro de ese enlace).
+- **Imagen para redes:** `public/og-imagen.png` (1200×630, PNG de 256 colores), referenciada con URL absoluta en las metaetiquetas `og:image` y `twitter:image`.
 - **Hoja de vida original:** no forma parte del repositorio.
 - **Imágenes:** el retrato es una versión de 480 px en WebP, con respaldo JPG y sin metadatos EXIF. Las capturas de BecaNexo se tomaron con cuentas de prueba.
