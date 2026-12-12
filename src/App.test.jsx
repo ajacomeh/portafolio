@@ -195,4 +195,33 @@ describe('Portafolio', () => {
     expect(texto).not.toMatch(/\b\d{10}\b/)
     expect(texto).not.toMatch(/Guayaquil|Guayas, Ecuador/)
   })
+
+  it('el botón de tema alterna entre oscuro (por defecto) y claro y recuerda la elección', () => {
+    window.localStorage.clear()
+    delete document.documentElement.dataset.tema
+    render(<App />)
+    const boton = screen.getByRole('button', { name: 'Cambiar a tema claro' })
+    expect(document.documentElement.dataset.tema).toBeUndefined()
+    fireEvent.click(boton)
+    expect(document.documentElement.dataset.tema).toBe('claro')
+    expect(window.localStorage.getItem('tema')).toBe('claro')
+    fireEvent.click(screen.getByRole('button', { name: 'Cambiar a tema oscuro' }))
+    expect(document.documentElement.dataset.tema).toBeUndefined()
+    expect(window.localStorage.getItem('tema')).toBe('oscuro')
+  })
+
+  it('el menú móvil se abre y se cierra con su botón, con Escape y al elegir una sección', () => {
+    render(<App />)
+    const boton = screen.getByRole('button', { name: 'Abrir menú' })
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+    expect(document.getElementById(boton.getAttribute('aria-controls'))).not.toBeNull()
+    fireEvent.click(boton)
+    expect(boton).toHaveAttribute('aria-expanded', 'true')
+    expect(boton).toHaveAccessibleName('Cerrar menú')
+    fireEvent.keyDown(window, { key: 'Escape' })
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(boton)
+    fireEvent.click(within(screen.getByRole('navigation', { name: 'Secciones' })).getByRole('link', { name: 'Experiencia' }))
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+  })
 })
