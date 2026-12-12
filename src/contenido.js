@@ -1,5 +1,6 @@
 // Contenido del portafolio: textos literales de la hoja de vida (confirmados por su autor el 28/11/2026).
-// No incluir teléfono, cédula, dirección, ciudad ni fecha de nacimiento.
+// No incluir cédula, dirección, ciudad ni fecha de nacimiento. El teléfono solo va como enlace de WhatsApp
+// y no se muestra escrito en pantalla (decisión de su autor, 11/12/2026).
 
 export const persona = {
   nombre: 'Aarón Josué Jácome Hernández',
@@ -8,6 +9,15 @@ export const persona = {
   correo: 'aronjacome2018@gmail.com',
   github: 'https://github.com/ajacomeh',
 }
+
+// WhatsApp: número de Ecuador en formato internacional para wa.me. El número no se muestra en pantalla.
+export const whatsapp = {
+  numero: '0982049043',
+  enlace: 'https://wa.me/593982049043',
+}
+
+// Invitación de la sección Contacto.
+export const invitacionContacto = '¿Tienes una oportunidad o quieres conversar sobre un proyecto? Escríbeme y te respondo lo antes posible.'
 
 // Redacción de Gmail en la web, con el destinatario ya puesto.
 export const GMAIL = `https://mail.google.com/mail/?view=cm&fs=1&to=${persona.correo}`

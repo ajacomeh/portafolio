@@ -1,38 +1,119 @@
 @import "tailwindcss";
 
 /*
- * Tokens de diseño (tema claro únicamente). Tailwind los convierte en utilidades:
- * bg-acento, text-tinta, border-borde, rounded-tarjeta, shadow-tarjeta, etc.
- * Fuentes del sistema: nada se carga desde terceros.
+ * Sistema visual del portafolio.
+ * - Tema oscuro por defecto; tema claro con <html data-tema="claro"> (lo pone public/tema.js y el botón del menú).
+ * - Los colores viven en variables (--c-*) que cambian por tema; Tailwind los expone como utilidades:
+ *   bg-fondo, text-tinta, border-borde, text-acento, bg-superficie, etc.
+ * - Fuentes libres (OFL) alojadas en el propio sitio: nada se carga desde terceros (CSP font-src 'self').
  */
-@theme {
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
 
-  --color-acento: #1e40af;        /* azul principal (contraste 8,7:1 sobre blanco) */
-  --color-acento-oscuro: #1e3a8a;
-  --color-acento-suave: #eff6ff;
-  --color-acento-borde: #bfdbfe;
-  --color-tinta: #0f172a;         /* títulos */
-  --color-texto: #334155;         /* texto corrido (10,4:1 sobre blanco) */
-  --color-sutil: #475569;         /* texto secundario (7,5:1 sobre blanco; 7,2:1 sobre fondo-alt) */
-  --color-borde: #e2e8f0;
-  --color-fondo-alt: #f8fafc;
-  --color-exito: #047857;         /* verde accesible (5,5:1 sobre blanco) */
-  --color-exito-suave: #ecfdf5;
-
-  --radius-control: 0.5rem;
-  --radius-tarjeta: 1rem;
-
-  --shadow-tarjeta: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px rgb(15 23 42 / 0.06);
-  --shadow-elevada: 0 2px 4px rgb(15 23 42 / 0.05), 0 16px 40px rgb(15 23 42 / 0.12);
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fuentes/inter-latin-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fuentes/space-grotesk-latin-var.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("./assets/fuentes/jetbrains-mono-latin-var.woff2") format("woff2");
 }
 
+/* Paleta por tema. Contrastes calculados sobre el fondo de cada tema (WCAG AA o superior). */
 :root {
+  color-scheme: dark;
+  --c-fondo: #0b0f1a;
+  --c-fondo-alt: #0e1322;
+  --c-superficie: rgb(148 163 184 / 0.06);    /* cristal: se apoya en backdrop-filter */
+  --c-superficie-solida: #121829;
+  --c-borde: rgb(148 163 184 / 0.16);
+  --c-borde-fuerte: rgb(148 163 184 / 0.3);
+  --c-tinta: #f1f5f9;                         /* títulos: 17,5:1 */
+  --c-texto: #c3cbd9;                         /* texto corrido: 11,7:1 */
+  --c-sutil: #94a3b8;                         /* secundario: 7,5:1 */
+  --c-acento: #22d3ee;                        /* cian: 10,6:1 */
+  --c-acento-2: #a78bfa;                      /* violeta: 7,0:1 */
+  --c-sobre-acento: #0b0f1a;                  /* texto sobre botón degradado: ≥ 7,0:1 */
+  --c-exito: #34d399;
+  --c-brillo: rgb(34 211 238 / 0.2);
+  --c-brillo-2: rgb(167 139 250 / 0.2);
+  --c-punto: rgb(148 163 184 / 0.16);
+  --sombra-tarjeta: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 10px 30px -12px rgb(0 0 0 / 0.6);
+  --sombra-elevada: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 24px 60px -20px rgb(0 0 0 / 0.75);
+}
+
+:root[data-tema="claro"] {
   color-scheme: light;
+  --c-fondo: #f6f7fb;
+  --c-fondo-alt: #eef1f7;
+  --c-superficie: rgb(255 255 255 / 0.72);
+  --c-superficie-solida: #ffffff;
+  --c-borde: rgb(15 23 42 / 0.1);
+  --c-borde-fuerte: rgb(15 23 42 / 0.2);
+  --c-tinta: #0b1220;                         /* 17,5:1 */
+  --c-texto: #334155;                         /* 9,7:1 */
+  --c-sutil: #475569;                         /* 6,7:1 */
+  --c-acento: #0e7490;                        /* cian oscuro: 5,0:1 */
+  --c-acento-2: #6d28d9;                      /* violeta oscuro: 6,6:1 */
+  --c-sobre-acento: #ffffff;                  /* blanco sobre el degradado oscuro: ≥ 5,3:1 */
+  --c-exito: #047857;
+  --c-brillo: rgb(14 116 144 / 0.12);
+  --c-brillo-2: rgb(109 40 217 / 0.1);
+  --c-punto: rgb(15 23 42 / 0.12);
+  --sombra-tarjeta: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --sombra-elevada: 0 2px 4px rgb(15 23 42 / 0.05), 0 24px 50px -20px rgb(15 23 42 / 0.25);
+}
+
+@theme inline {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --color-fondo: var(--c-fondo);
+  --color-fondo-alt: var(--c-fondo-alt);
+  --color-superficie: var(--c-superficie);
+  --color-superficie-solida: var(--c-superficie-solida);
+  --color-borde: var(--c-borde);
+  --color-borde-fuerte: var(--c-borde-fuerte);
+  --color-tinta: var(--c-tinta);
+  --color-texto: var(--c-texto);
+  --color-sutil: var(--c-sutil);
+  --color-acento: var(--c-acento);
+  --color-acento-2: var(--c-acento-2);
+  --color-sobre-acento: var(--c-sobre-acento);
+  --color-exito: var(--c-exito);
+
+  --radius-control: 0.75rem;
+  --radius-tarjeta: 1.25rem;
+
+  --shadow-tarjeta: var(--sombra-tarjeta);
+  --shadow-elevada: var(--sombra-elevada);
+}
+
+/* Escala tipográfica fluida. */
+@theme {
+  --text-portada: clamp(2.5rem, 1.55rem + 4.2vw, 4.75rem);
+  --text-portada--line-height: 1.02;
+  --text-seccion: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+  --text-seccion--line-height: 1.08;
+  --text-destacado: clamp(1.125rem, 1rem + 0.45vw, 1.3rem);
+  --text-destacado--line-height: 1.65;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -42,40 +123,176 @@ html {
 }
 
 body {
-  @apply bg-white font-sans text-texto antialiased;
+  @apply bg-fondo font-sans text-texto antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-a:focus-visible,
-button:focus-visible {
-  @apply rounded-control outline-2 outline-offset-2 outline-acento;
+::selection {
+  background: color-mix(in srgb, var(--c-acento) 35%, transparent);
+  color: var(--c-tinta);
 }
 
-/* Portada: fondo discreto solo con CSS (degradados suaves, sin imágenes). */
-.portada {
-  background:
-    radial-gradient(40rem 22rem at 85% 15%, rgb(219 234 254 / 0.75), transparent 70%),
-    radial-gradient(30rem 18rem at 5% 90%, rgb(209 250 229 / 0.45), transparent 70%),
-    linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+/* Foco visible por defecto. En la capa base para que una utilidad (p. ej. la tarjeta de contacto) pueda sustituirlo. */
+@layer base {
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 2px solid var(--c-acento);
+    outline-offset: 3px;
+    border-radius: var(--radius-control);
+  }
+}
+
+/* ——— Piezas reutilizables ——— */
+
+/* Texto con el degradado de acento. */
+.texto-degradado {
+  background: linear-gradient(100deg, var(--c-acento), var(--c-acento-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Botón principal: degradado cian → violeta con texto de alto contraste. */
+.boton-principal {
+  background: linear-gradient(100deg, var(--c-acento), var(--c-acento-2));
+  color: var(--c-sobre-acento);
+  box-shadow: 0 8px 28px -10px color-mix(in srgb, var(--c-acento) 70%, transparent);
+  transition: translate 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+.boton-principal:hover {
+  filter: brightness(1.08) saturate(1.05);
+  box-shadow: 0 12px 34px -10px color-mix(in srgb, var(--c-acento-2) 75%, transparent);
+}
+
+/* Botón secundario: contorno translúcido. */
+.boton-secundario {
+  border: 1px solid var(--c-borde-fuerte);
+  background: var(--c-superficie);
+  color: var(--c-tinta);
+  transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease, translate 200ms ease;
+}
+.boton-secundario:hover {
+  border-color: var(--c-acento);
+  color: var(--c-acento);
+}
+
+/* Tarjeta de cristal: fondo translúcido, borde fino y desenfoque moderado. */
+.vidrio {
+  position: relative;
+  border: 1px solid var(--c-borde);
+  background: var(--c-superficie);
+  box-shadow: var(--sombra-tarjeta);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Borde con brillo en degradado que aparece al pasar el ratón o al enfocar dentro. */
+.brillo-borde::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--c-acento), transparent 40%, transparent 60%, var(--c-acento-2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+.brillo-borde:hover::before,
+.brillo-borde:focus-within::before {
+  opacity: 1;
+}
+.brillo-borde {
+  transition: translate 300ms ease, box-shadow 300ms ease;
+}
+.brillo-borde:hover {
+  box-shadow: var(--sombra-elevada), 0 0 40px -12px var(--c-brillo);
+}
+
+/* Etiqueta técnica (chips con fuente monoespaciada). */
+.chip {
+  @apply inline-flex items-center rounded-full border px-3 py-1 font-mono text-[0.8rem] leading-tight;
+  border-color: color-mix(in srgb, var(--c-acento) 30%, transparent);
+  background: color-mix(in srgb, var(--c-acento) 8%, transparent);
+  color: var(--c-tinta);
+}
+
+/* Cuadrícula de puntos que se desvanece hacia los bordes. */
+.malla-puntos {
+  background-image: radial-gradient(var(--c-punto) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 30%, transparent 80%);
+}
+
+/* Manchas de luz de la portada: degradados radiales (sin filter: blur, más ligeros y sin bordes recortados). */
+.orbe {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+.orbe-1 {
+  background: radial-gradient(closest-side, var(--c-brillo), transparent);
+  width: 48rem;
+  height: 48rem;
+  top: -18rem;
+  right: -14rem;
+}
+.orbe-2 {
+  background: radial-gradient(closest-side, var(--c-brillo-2), transparent);
+  width: 44rem;
+  height: 44rem;
+  bottom: -18rem;
+  left: -16rem;
+}
+
+/* Anillo en degradado del retrato. */
+.anillo-retrato {
+  background: conic-gradient(from 180deg, var(--c-acento), var(--c-acento-2), var(--c-acento));
+}
+
+/* Línea con degradado (línea de tiempo y separadores). */
+.linea-degradada {
+  background: linear-gradient(180deg, var(--c-acento), var(--c-acento-2) 60%, transparent);
+}
+
+/* Resplandor que sigue al puntero: solo con ratón y movimiento permitido. */
+.resplandor-cursor {
+  display: none;
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .resplandor-cursor {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--cursor-x, -1000px) var(--cursor-y, -1000px), var(--c-brillo), transparent 70%);
+    transition: opacity 300ms ease;
+  }
 }
 
 /* Ventana de capturas ampliadas. */
 dialog.visor::backdrop {
-  background: rgb(15 23 42 / 0.72);
+  background: rgb(5 8 15 / 0.8);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
-/* Movimiento: solo si el usuario no lo ha reducido. */
+/* ——— Movimiento: solo si el usuario no lo ha reducido ——— */
 @media (prefers-reduced-motion: no-preference) {
-  /* Entrada de la portada al cargar. */
   .entrada {
-    animation: entrada 600ms ease-out both;
+    animation: entrada 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
   .entrada-retardada {
-    animation-delay: 120ms;
+    animation-delay: 150ms;
   }
   @keyframes entrada {
     from {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(16px);
     }
     to {
       opacity: 1;
@@ -83,14 +300,69 @@ dialog.visor::backdrop {
     }
   }
 
+  .orbe-1 {
+    animation: deriva-1 18s ease-in-out infinite alternate;
+  }
+  .orbe-2 {
+    animation: deriva-2 22s ease-in-out infinite alternate;
+  }
+  @keyframes deriva-1 {
+    to {
+      transform: translate(-6rem, 5rem) scale(1.1);
+    }
+  }
+  @keyframes deriva-2 {
+    to {
+      transform: translate(7rem, -4rem) scale(1.15);
+    }
+  }
+
+  .anillo-retrato {
+    animation: giro 14s linear infinite;
+  }
+  @keyframes giro {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  .pulso::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: pulso 2.2s ease-out infinite;
+  }
+  @keyframes pulso {
+    from {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.6);
+    }
+  }
+
+  /* Se usa «translate» (no «transform») para no chocar con la animación de aparición. */
+  .brillo-borde:hover {
+    translate: 0 -4px;
+  }
+  .boton-principal:hover,
+  .boton-secundario:hover {
+    translate: 0 -2px;
+  }
+
   /*
    * Aparición al hacer scroll. Solo se oculta cuando el JS ha marcado <html> con .js-revelar
-   * (es decir, IntersectionObserver disponible y movimiento permitido): si el JS falla, todo queda visible.
+   * (IntersectionObserver disponible y movimiento permitido): si el JS falla, todo queda visible.
    */
   .js-revelar .revelar {
     opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 500ms ease-out, transform 500ms ease-out;
+    transform: translateY(20px);
+    transition: opacity 650ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      translate 300ms ease, box-shadow 300ms ease;
   }
   .js-revelar .revelar.visible {
     opacity: 1;

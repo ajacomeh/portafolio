@@ -33,7 +33,7 @@ export default function VisorCapturas({ capturas, indice, onCambiar, onCerrar })
   }
 
   const captura = abierto ? capturas[indice] : null
-  const boton = 'inline-flex items-center gap-2 rounded-control border border-borde bg-white px-4 py-2 text-sm font-medium text-tinta hover:border-acento hover:text-acento'
+  const boton = 'boton-secundario inline-flex min-h-10 items-center gap-2 rounded-control px-4 py-2 text-sm font-medium'
   return (
     <dialog
       ref={dialogo}
@@ -44,9 +44,9 @@ export default function VisorCapturas({ capturas, indice, onCambiar, onCerrar })
       onClick={(e) => { if (e.target === dialogo.current) onCerrar() }}
     >
       {captura && (
-        <div className="rounded-tarjeta bg-white p-4 shadow-elevada sm:p-6">
+        <div className="rounded-tarjeta border border-borde bg-superficie-solida p-4 shadow-elevada sm:p-6">
           <div className="flex items-center justify-between gap-4">
-            <h2 id="visor-titulo" className="text-base font-semibold text-tinta">
+            <h2 id="visor-titulo" className="font-mono text-sm font-medium text-tinta">
               Captura {indice + 1} de {total}
             </h2>
             <button type="button" onClick={onCerrar} autoFocus className={boton}>
@@ -54,7 +54,7 @@ export default function VisorCapturas({ capturas, indice, onCambiar, onCerrar })
             </button>
           </div>
           <img src={captura.src} alt={captura.alt} width={captura.ancho} height={captura.alto}
-            className="mt-4 max-h-[70vh] w-full rounded-control border border-borde object-contain" />
+            className="mt-4 max-h-[70vh] w-full rounded-control border border-borde bg-fondo object-contain" />
           {/* Leyenda visible; ya la anuncia el alt de la imagen, por eso se oculta a lectores de pantalla. */}
           <p aria-hidden="true" className="mt-3 text-sm text-sutil">{captura.alt}</p>
           <div className="mt-4 flex justify-between gap-3">

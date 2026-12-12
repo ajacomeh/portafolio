@@ -2,8 +2,8 @@ import { persona } from '../contenido'
 
 export default function Pie() {
   return (
-    <footer className="border-t border-borde bg-white py-8">
-      <p className="mx-auto max-w-5xl px-5 text-center text-sm text-sutil">© 2026 {persona.nombre}</p>
+    <footer className="relative border-t border-borde py-10">
+      <p className="mx-auto max-w-6xl px-5 text-center font-mono text-xs text-sutil sm:px-8">© 2026 {persona.nombre}</p>
     </footer>
   )
 }
