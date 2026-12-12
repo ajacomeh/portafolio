@@ -1,6 +1,13 @@
 # Portafolio de Aarón Josué Jácome Hernández
 
-Sitio personal estático, de una sola página, hecho con Vite, React y Tailwind CSS. No tiene backend, cookies, analítica ni recursos de terceros en tiempo de ejecución: usa las fuentes del sistema y todas las imágenes van en el propio sitio.
+Sitio personal estático, de una sola página, hecho con Vite, React y Tailwind CSS. No tiene backend, cookies, analítica ni recursos de terceros en tiempo de ejecución: las fuentes y todas las imágenes van en el propio sitio.
+
+## Diseño
+
+- **Tema oscuro por defecto** y tema claro opcional (botón del menú). La elección se guarda en `localStorage` con la clave `tema`; `public/tema.js` la aplica antes de pintar la página (es un archivo aparte porque la CSP no admite scripts en línea).
+- **Colores y tipografía:** variables en `src/index.css` (`--c-*` por tema, expuestas a Tailwind como `bg-fondo`, `text-tinta`, `text-acento`, etc.). Acentos en degradado cian → violeta.
+- **Fuentes:** Inter (texto), Space Grotesk (títulos) y JetBrains Mono (detalles técnicos), en WOFF2 dentro de `src/assets/fuentes/` con su licencia SIL OFL 1.1.
+- **Movimiento:** CSS e `IntersectionObserver`, sin librerías; todo se desactiva con `prefers-reduced-motion`.
 
 ## Requisitos
 
@@ -33,6 +40,7 @@ npm run preview   # sirve dist/ en local
 ## Contenido
 
 - **Textos:** están en `src/contenido.js` y salen literalmente de la hoja de vida del autor.
-- **Datos excluidos:** el sitio no publica teléfono, cédula, dirección ni fecha de nacimiento.
+- **Datos excluidos:** el sitio no publica cédula, dirección ni fecha de nacimiento. El teléfono no aparece escrito: solo hay un botón «WhatsApp» que enlaza a `wa.me` (el número va dentro de ese enlace).
+- **Imagen para redes:** `public/og-imagen.png` (1200×630, PNG de 256 colores), referenciada con URL absoluta en las metaetiquetas `og:image` y `twitter:image`.
 - **Hoja de vida original:** no forma parte del repositorio.
 - **Imágenes:** el retrato es una versión de 480 px en WebP, con respaldo JPG y sin metadatos EXIF. Las capturas de BecaNexo se tomaron con cuentas de prueba.

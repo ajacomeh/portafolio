@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
 import { CAPTURAS } from './capturas'
-import { GMAIL, perfil, perfilResto, persona, proyecto, resumen } from './contenido'
+import { GMAIL, perfil, perfilResto, persona, proyecto, resumen, whatsapp } from './contenido'
 
 const portada = () => within(document.getElementById('inicio'))
 
@@ -139,6 +139,21 @@ describe('Portafolio', () => {
     expect(gmail).toHaveAttribute('rel', 'noopener noreferrer')
   })
 
+  it('Contacto: «WhatsApp» abre wa.me con el número de Ecuador, en pestaña nueva y sin mostrar el número', () => {
+    render(<App />)
+    const enlace = within(document.getElementById('contacto')).getByRole('link', { name: 'Escribir por WhatsApp' })
+    expect(enlace).toHaveAttribute('href', 'https://wa.me/593982049043')
+    expect(enlace.getAttribute('href')).toBe(whatsapp.enlace)
+    expect(enlace).toHaveAttribute('target', '_blank')
+    expect(enlace).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(enlace).toHaveTextContent('WhatsApp')
+    // El número no aparece escrito en la página ni en el nombre accesible.
+    for (const forma of [whatsapp.numero, '098 204 9043', '593982049043']) {
+      expect(document.body.textContent).not.toContain(forma)
+      expect(enlace.getAttribute('aria-label')).not.toContain(forma)
+    }
+  })
+
   it('«Copiar correo» copia el correo y anuncia «Correo copiado» en una región aria-live', async () => {
     const writeText = vi.fn().mockResolvedValue(undefined)
     vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } })
@@ -161,7 +176,7 @@ describe('Portafolio', () => {
   it('los enlaces externos abren aparte con rel="noopener noreferrer"', () => {
     render(<App />)
     const externos = screen.getAllByRole('link').filter((a) => /^https?:/.test(a.getAttribute('href')))
-    expect(new Set(externos.map((a) => a.getAttribute('href')))).toEqual(new Set([persona.github, proyecto.repositorio, GMAIL]))
+    expect(new Set(externos.map((a) => a.getAttribute('href')))).toEqual(new Set([persona.github, proyecto.repositorio, GMAIL, whatsapp.enlace]))
     for (const a of externos) {
       expect(a).toHaveAttribute('target', '_blank')
       expect(a).toHaveAttribute('rel', 'noopener noreferrer')
@@ -194,5 +209,34 @@ describe('Portafolio', () => {
     expect(texto).not.toMatch(/\b09\d{8}\b/)
     expect(texto).not.toMatch(/\b\d{10}\b/)
     expect(texto).not.toMatch(/Guayaquil|Guayas, Ecuador/)
+  })
+
+  it('el botón de tema alterna entre oscuro (por defecto) y claro y recuerda la elección', () => {
+    window.localStorage.clear()
+    delete document.documentElement.dataset.tema
+    render(<App />)
+    const boton = screen.getByRole('button', { name: 'Cambiar a tema claro' })
+    expect(document.documentElement.dataset.tema).toBeUndefined()
+    fireEvent.click(boton)
+    expect(document.documentElement.dataset.tema).toBe('claro')
+    expect(window.localStorage.getItem('tema')).toBe('claro')
+    fireEvent.click(screen.getByRole('button', { name: 'Cambiar a tema oscuro' }))
+    expect(document.documentElement.dataset.tema).toBeUndefined()
+    expect(window.localStorage.getItem('tema')).toBe('oscuro')
+  })
+
+  it('el menú móvil se abre y se cierra con su botón, con Escape y al elegir una sección', () => {
+    render(<App />)
+    const boton = screen.getByRole('button', { name: 'Abrir menú' })
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+    expect(document.getElementById(boton.getAttribute('aria-controls'))).not.toBeNull()
+    fireEvent.click(boton)
+    expect(boton).toHaveAttribute('aria-expanded', 'true')
+    expect(boton).toHaveAccessibleName('Cerrar menú')
+    fireEvent.keyDown(window, { key: 'Escape' })
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(boton)
+    fireEvent.click(within(screen.getByRole('navigation', { name: 'Secciones' })).getByRole('link', { name: 'Experiencia' }))
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
   })
 })

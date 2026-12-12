@@ -72,3 +72,52 @@ export function useRevelar() {
     }
   }, [])
 }
+
+/** Tema actual ('oscuro' por defecto o 'claro') y función para alternarlo; la elección se guarda en localStorage. */
+export function useTema() {
+  const [tema, setTema] = useState(() =>
+    typeof document !== 'undefined' && document.documentElement.dataset.tema === 'claro' ? 'claro' : 'oscuro')
+  useEffect(() => {
+    const raiz = document.documentElement
+    if (tema === 'claro') raiz.dataset.tema = 'claro'
+    else delete raiz.dataset.tema
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tema === 'claro' ? '#f6f7fb' : '#0b0f1a')
+    try {
+      window.localStorage.setItem('tema', tema)
+    } catch {
+      // Sin localStorage: el tema solo dura esta visita.
+    }
+  }, [tema])
+  const alternar = () => setTema((t) => (t === 'claro' ? 'oscuro' : 'claro'))
+  return [tema, alternar]
+}
+
+/**
+ * Resplandor que sigue al puntero (elemento .resplandor-cursor). Solo con ratón y movimiento permitido;
+ * actualiza dos variables CSS una vez por fotograma.
+ */
+export function useResplandorCursor(ref) {
+  useEffect(() => {
+    const el = ref.current
+    const apto = window.matchMedia?.('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches
+    if (!el || !apto) return undefined
+    let fotograma = 0
+    let x = 0
+    let y = 0
+    const mover = (e) => {
+      x = e.clientX
+      y = e.clientY
+      if (fotograma) return
+      fotograma = requestAnimationFrame(() => {
+        el.style.setProperty('--cursor-x', `${x}px`)
+        el.style.setProperty('--cursor-y', `${y}px`)
+        fotograma = 0
+      })
+    }
+    window.addEventListener('pointermove', mover, { passive: true })
+    return () => {
+      window.removeEventListener('pointermove', mover)
+      cancelAnimationFrame(fotograma)
+    }
+  }, [ref])
+}
